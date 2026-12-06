@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>General Maritime English — საგამოცდო ტესტი (367 ტერმინი)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Georgian & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Sans Georgian', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #060f1d;
+            color: #f8fafc;
+            -webkit-text-size-adjust: 100%;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        header {
+            padding-top: env(safe-area-inset-top);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.24s ease-out forwards;
+        }
+        .option-btn {
+            transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+            touch-action: manipulation;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .option-btn:not(:disabled):active {
+            transform: scale(0.988);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .option-btn:not(:disabled):hover {
+                background-color: #1e293b;
+                border-color: #38bdf8;
+                transform: translateX(3px);
+            }
+        }
+        .topic-pill {
+            touch-action: manipulation;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060f1d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#040a14] via-[#060f1d] to-[#040a14] text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Sticky Header: Title, Topic Filter, Scoreboard & Reset -->
+    <header class="sticky top-0 z-50 bg-[#060f1d]/95 backdrop-blur-md border-b border-slate-800 shadow-2xl">
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-5 py-3">
+            <!-- Top Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="5" r="3"/>
+                            <line x1="12" y1="22" x2="12" y2="8"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+                        </svg>
+                    </div>
+                    <div class="truncate">
+                        <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">General Maritime English</h1>
+                        <p class="text-[11px] sm:text-xs text-slate-400 truncate">
+                            ბაზა: <span id="active-pool-size" class="text-sky-300 font-semibold">367</span> ტერმინი • 15 EN→KA + 15 KA→EN (0.5 ქულა)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="retry-wrong-btn" type="button" onclick="retryWrongAnswers()" class="hidden px-3 py-2 rounded-xl bg-amber-500/20 active:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <span>მხოლოდ შეცდომების გამეორება (<span id="wrong-btn-count">0</span>)</span>
+                    </button>
+
+                    <button type="button" onclick="startNewQuiz()" class="px-3.5 py-2 rounded-xl bg-sky-600 active:bg-sky-500 border border-sky-400/40 text-white text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-lg shadow-sky-600/25">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>გადატვირთვა / ახალი 30 კითხვა</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Topic Filter Bar (Horizontal Scrollable on iPhone) -->
+            <div id="topic-filters" class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                <button type="button" data-topic="ALL" onclick="selectTopic('ALL')" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition-all bg-sky-500/25 border-sky-400 text-sky-200">
+                    ყველა თემა (367)
+                </button>
+                <button type="button" data-topic="Case 2" onclick="selectTopic('Case 2')" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-slate-800/80 border-slate-700 text-slate-300">
+                    1. Case 2 (62)
+                </button>
+                <button type="button" data-topic="IMO" onclick="selectTopic('IMO')" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-slate-800/80 border-slate-700 text-slate-300">
+                    2. IMO (72)
+                </button>
+                <button type="button" data-topic="Port & Harbor" onclick="selectTopic('Port & Harbor')" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-slate-800/80 border-slate-700 text-slate-300">
+                    3. Port &amp; Harbor (75)
+                </button>
+                <button type="button" data-topic="Ship Noise" onclick="selectTopic('Ship Noise')" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-slate-800/80 border-slate-700 text-slate-300">
+                    4. Ship Noise (100)
+                </button>
+                <button type="button" data-topic="Flooding & Emergency" onclick="selectTopic('Flooding & Emergency')" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-slate-800/80 border-slate-700 text-slate-300">
+                    5. Flooding &amp; Emergency (58)
+                </button>
+            </div>
+
+            <!-- Live Score & Progress Row -->
+            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-xs sm:text-sm">
+                        ქულა: <span id="score-points" class="text-white">0.0</span> / <span id="max-points">15.0</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#16a34a]/20 border border-[#16a34a]/40 text-emerald-400 font-bold">
+                        სწორი: <span id="correct-count">0</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#dc2626]/20 border border-[#dc2626]/40 text-rose-400 font-bold">
+                        არასწორი: <span id="wrong-count">0</span>
+                    </span>
+                </div>
+                <span class="text-slate-300 font-semibold" id="progress-label">ნაპასუხებია: 0 / 30 (0%)</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-2 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Quiz Container -->
+    <main class="max-w-4xl mx-auto px-3.5 sm:px-5 py-6 sm:py-8 space-y-6">
+
+        <!-- Retry Mode Banner -->
+        <div id="retry-mode-banner" class="hidden rounded-2xl bg-amber-500/15 border border-amber-400/30 p-4 flex flex-wrap items-center justify-between gap-3 animate-fade-in">
+            <div class="flex items-center gap-2.5 text-amber-300 text-xs sm:text-sm font-medium">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>შეცდომებზე მუშაობის რეჟიმი — ნაჩვენებია მხოლოდ შეცდომით ნაპასუხები ტერმინები</span>
+            </div>
+            <button type="button" onclick="startNewQuiz()" class="text-xs font-bold text-amber-200 underline">
+                ახალი 30 კითხვის დაწყება
+            </button>
+        </div>
+
+        <!-- Questions List -->
+        <div id="quiz-container" class="space-y-5"></div>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="startNewQuiz()" class="px-5 py-3 rounded-xl bg-slate-800 active:bg-slate-700 border border-slate-700 text-sky-300 font-bold text-sm transition-all inline-flex items-center gap-2 shadow-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>გადატვირთვა / ახალი 30 კითხვა</span>
+            </button>
+        </div>
+
+        <!-- Completion Summary Card -->
+        <div id="summary-card" class="hidden rounded-2xl bg-slate-900 border border-slate-700 p-6 sm:p-8 text-center shadow-2xl animate-fade-in">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#16a34a]/20 border border-[#16a34a]/40 flex items-center justify-center text-emerald-400">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">ტესტი დასრულებულია!</h2>
+            <p class="text-slate-300 text-base sm:text-lg mb-2">
+                დაგროვებული ქულა: <span id="final-points" class="text-emerald-400 font-bold text-3xl">0.0</span> / <span id="final-max-points" class="font-bold text-xl">15.0</span>
+            </p>
+            <p class="text-slate-400 text-sm sm:text-base mb-6">
+                სწორი პასუხები: <span id="final-correct" class="text-white font-bold">0</span> / <span id="final-total" class="font-bold">30</span>
+                (<span id="final-percent" class="text-sky-400 font-bold">0%</span>)
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="summary-retry-btn" type="button" onclick="retryWrongAnswers()" class="hidden px-5 py-3 rounded-xl bg-amber-500 active:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base transition-all shadow-lg inline-flex items-center gap-2">
+                    მხოლოდ შეცდომების გამეორება
+                </button>
+                <button type="button" onclick="startNewQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 active:bg-sky-500 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-sky-600/25 inline-flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    გადატვირთვა / ახალი 30 კითხვა
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto px-4 py-8 text-center text-xs text-slate-500 border-t border-slate-800/60 mt-8">
+        A Guide to Maritime English (Zurab Bezhanovi, Batumi State Maritime Academy, 2026) — სრული 367-ტერმინიანი ლექსიკონი
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. COMPLETE 367-TERM VOCABULARY DATABASE (ALL 5 TOPICS FROM PDF)
+        // =========================================================================
+        const rawTopics = {
+            "Case 2": [
+                ["en-route", "დანიშნულების ადგილისკენ მიმავალი"],
+                ["poor weather", "ცუდი ამინდი"],
+                ["Chief Mate", "უფროსი თანაშემწე"],
+                ["stow", "ტვირთის განთავსება"],
+                ["mess room", "ეკიპაჟის სასადილო"],
+                ["cargo hold", "სატვირთო ტრიუმი (მშრალი ტვირთის)"],
+                ["to investigate", "გამოკვლევა"],
+                ["wooden cradle", "ხის სტელაჟი"],
+                ["to support", "მხარდაჭერა"],
+                ["steel pipe", "ფოლადის მილი"],
+                ["to move", "გადაადგილება"],
+                ["lashing line", "გვარლი, რომლითაც სხვადასხვა საგანს ამაგრებენ გემზე"],
+                ["loose", "მოშვებული"],
+                ["briefly", "მოკლედ"],
+                ["crew member", "ეკიპაჟის წევრი"],
+                ["re-stow", "ხელახლა დამაგრება"],
+                ["appeared stable", "სტაბილურად გამოიყურებოდა"],
+                ["to climb", "ასვლა"],
+                ["top", "ზედა ნაწილი"],
+                ["the ship rolling", "გვერდული რხევა"],
+                ["heavily", "ძლიერ"],
+                ["boatswain", "ბოცმანი"],
+                ["pinned between the pipes", "მილებს შორის მოყოლილი"],
+                ["rescue party", "სამაშველო გუნდი"],
+                ["injured person", "დაშავებული პირი"],
+                ["helicopter", "ვერტმფრენი"],
+                ["to occur", "მოხდენა"],
+                ["crew", "ეკიპაჟი"],
+                ["risk assessment", "რისკის შეფასება"],
+                ["due to", "გამო / მიზეზით"],
+                ["ineffective", "არაეფექტური"],
+                ["limited", "შეზღუდული"],
+                ["proficiency", "ცოდნისა და უნარების დონე / კომპეტენტურობა"],
+                ["insufficient", "არასაკმარისი"],
+                ["proposed work", "შეთავაზებული სამუშაო"],
+                ["to assess", "შეფასება"],
+                ["competence", "კომპეტენცია / კვალიფიკაცია"],
+                ["communication barrier", "კომუნიკაციის ბარიერი"],
+                ["to impede", "ხელის შეშლა / შეფერხება"],
+                ["social and cultural divide", "სოციალური და კულტურული დაყოფა"],
+                ["nationality", "ეროვნება"],
+                ["separated from", "განცალკევებული"],
+                ["consequently", "შესაბამისად"],
+                ["social and professional matters", "სოციალური და პროფესიული საკითხები"],
+                ["to weaken", "შესუსტება"],
+                ["single team", "ერთიანი გუნდი"],
+                ["to remain", "დარჩენა"],
+                ["instead of", "ნაცვლად"],
+                ["sharing with", "გაზიარება"],
+                ["decision-making process", "გადაწყვეტილების მიღების პროცესი"],
+                ["failure", "წარუმატებლობა"],
+                ["to reduce", "შემცირება"],
+                ["trust and cooperation", "ნდობა და თანამშრომლობა"],
+                ["to require", "მოთხოვნა"],
+                ["multinational crew", "მრავალეროვნული ეკიპაჟი"],
+                ["to exchange information", "ინფორმაციის გაცვლა"],
+                ["ability", "უნარი"],
+                ["to receive feedback", "უკუკავშირის მიღება"],
+                ["to ensure", "უზრუნველყოფა"],
+                ["regardless", "მიუხედავად"],
+                ["cultural background", "კულტურული წარმომავლობა"],
+                ["hazardous work", "სახიფათო სამუშაო"]
+            ],
+            "IMO": [
+                ["ability", "უნარი, კომპეტენცია"],
+                ["accident", "უბედური შემთხვევა, ინციდენტი"],
+                ["activity", "აქტივობა"],
+                ["affair", "საქმე"],
+                ["air draught", "მანძილი წყალხაზიდან გემის უმაღლეს წერტილამდე"],
+                ["anchoring", "ღუზაზე დადგომა"],
+                ["arrival", "შემოსვლა"],
+                ["assistance", "დახმარება"],
+                ["berthing", "მიბმა"],
+                ["collision", "შეჯახება"],
+                ["considerably", "შესამჩნევად"],
+                ["course", "კურსი"],
+                ["departure", "გასვლა, გამგზავრება"],
+                ["draught", "წყალშიგი"],
+                ["education", "საგანმანათლებლო"],
+                ["engine", "ძრავა"],
+                ["environment", "გარემო"],
+                ["fairway", "ფარვატერი"],
+                ["fishing", "თევზჭერა"],
+                ["governing body", "მმართველი ორგანო"],
+                ["helicopter", "შვეულმფრენი"],
+                ["ice-breaker", "ყინულმჭრელი"],
+                ["institution", "დაწესებულება"],
+                ["knowledge", "ცოდნა"],
+                ["language", "ენა"],
+                ["load line (plimsoll line)", "სატვირთო წყალხაზი (გემის წყალში ჩაჯდომის მაჩვენებელი ხაზი სწორად დატვირთულ მდგომარეობაში)"],
+                ["lock", "რაბი"],
+                ["mandatory", "სავალდებულო"],
+                ["maneuvering", "მანევრირება"],
+                ["measurement", "გაზომვა"],
+                ["misunderstanding", "არასწორად გაგება; გაუგებრობა"],
+                ["necessary", "აუცილებელი"],
+                ["order", "ბრძანება"],
+                ["pilotage", "სალოცმანო მომსახურება"],
+                ["pollution", "დაბინძურება"],
+                ["position", "ადგილმდებარეობა"],
+                ["prevention", "თავიდან აცილება"],
+                ["propulsion system", "მაძრავი სისტემა"],
+                ["regulation", "წესი"],
+                ["routing", "მარშრუტის დაგეგმვა"],
+                ["safety", "უსაფრთხოება"],
+                ["safety-related field", "უსაფრთხოებასთან დაკავშირებული სფერო"],
+                ["seafarer", "მეზღვაური"],
+                ["shore", "ნაპირი"],
+                ["speed", "სიჩქარე"],
+                ["strictly", "მკაცრად"],
+                ["tide", "ზღვის მიმოქცევა და უკუქცევა, დინება"],
+                ["to adopt", "მიღება"],
+                ["to approve", "დამტკიცება"],
+                ["to avoid", "თავიდან აცილება"],
+                ["to cause", "გამოწვევა"],
+                ["to come into force", "ძალაში შეყვანა"],
+                ["to consist of", "შედგენა"],
+                ["to deal with", "საქმის ქონა"],
+                ["to increase", "ზრდა, გაზრდა"],
+                ["to involve", "ჩართვა"],
+                ["to obey", "დამორჩილება"],
+                ["to perform", "შესრულება"],
+                ["to protect", "დაცვა"],
+                ["to reduce", "შემცირება"],
+                ["to require", "მოთხოვნა"],
+                ["to use", "გამოყენება"],
+                ["to work out", "შემუშავება"],
+                ["tug/tugboat", "ბუქსირი"],
+                ["under", "ქვემოთ"],
+                ["usage", "გამოყენება"],
+                ["verbal", "ზეპირი, სიტყვიერი"],
+                ["vice-versa", "პირიქით"],
+                ["warning", "გაფრთხილება"],
+                ["watchkeeping", "ვახტის გაწევა"],
+                ["weather", "ამინდი"],
+                ["wheel", "საჭე"]
+            ],
+            "Port & Harbor": [
+                ["access", "დაშვება"],
+                ["afloat", "მცურავი"],
+                ["aid to navigation", "სანავიგაციო საშუალება"],
+                ["anchorage", "ღუზასადგომი"],
+                ["berth", "ნავმისადგომი"],
+                ["buoy", "ბუი"],
+                ["breakbulk", "ნაყარი ტვირთი"],
+                ["breakwater/seawall", "ტალღასაჭრელი"],
+                ["cargo", "ტვირთი"],
+                ["cargo-handling equipment", "დასატვირთი აღჭურვილობა"],
+                ["coastal", "სანაპირო"],
+                ["cold shed", "საკვები პროდუქტების ტერმინალი"],
+                ["container", "კონტეინერი: 20/35/40/45 ფუტის მოცულობებით"],
+                ["container-loading bridge", "გასწვრივ განლაგებული ამწე"],
+                ["dockyard", "გემთმშენებელი/სარემონტო ვერფი"],
+                ["dredging", "მიწისმთხრელი სამუშაოები"],
+                ["dry bulk cargo", "მშრალი ნაყარი ტვირთი"],
+                ["dry dock", "მშრალი დოკი"],
+                ["example", "მაგალითი"],
+                ["floating crane", "მცურავი ამწე"],
+                ["forklift", "ავტომტვირთავი"],
+                ["gantry crane", "პორტალური ამწე"],
+                ["jetty", "ნავმისადგომი, პირსი"],
+                ["level", "დონე"],
+                ["lighthouse", "შუქურა"],
+                ["lightship", "მოცურავე შუქურა"],
+                ["liquid bulk", "თხევადი ტვირთი"],
+                ["longshoreman/docker", "მტვირთავი"],
+                ["low", "დაბალი"],
+                ["mouth", "შენაკადი"],
+                ["near", "ახლოს"],
+                ["oil terminal", "ნავთობის ტერმინალი"],
+                ["parking lot", "სადგომი"],
+                ["pier", "პირსი, ნავმისადგომი"],
+                ["pipeline", "მილსადენი"],
+                ["port of call", "დანიშნულების/შესვლის პორტი"],
+                ["port/harbor pilot service", "ლოცმანის სამსახური"],
+                ["quay", "უბე"],
+                ["railway", "რკინიგზა"],
+                ["repair shop", "სარემონტო სახელოსნო"],
+                ["sheltered", "დაცული, უსაფრთხო"],
+                ["silo(s)", "ცილინდრული რეზერვუარი ნაყარი ტვირთის (ძირითადად მარცვლეულისათვის) შესანახად"],
+                ["stevedore", "მტვირთავი ან სატვირთო სამუშაოების პასუხისმგებელი პირი"],
+                ["storage", "შენახვა"],
+                ["supply", "უზრუნველყოფა"],
+                ["to anchor", "ღუზაზე დადგომა"],
+                ["to check", "შემოწმება"],
+                ["to disembark", "გემიდან ჩამოსვლა"],
+                ["to embark", "გემზე ასვლა"],
+                ["to handle", "დამუშავება"],
+                ["to load", "ჩატვირთვა"],
+                ["to lower", "ჩაშვება"],
+                ["to maneuver", "მანევრირება"],
+                ["to moor", "მიბმა"],
+                ["to paint", "შეღებვა"],
+                ["to park", "პარკირება"],
+                ["to pass", "გავლა"],
+                ["to pick up", "აღება"],
+                ["to provide (with)", "უზრუნველყოფა"],
+                ["to raise", "აწევა"],
+                ["to receive", "მიღება"],
+                ["to remain", "დარჩენა"],
+                ["to repair", "შეკეთება"],
+                ["to sort", "დახარისხება"],
+                ["to store", "შესანახად მიბარება (საწყობში)"],
+                ["to supply", "მომარაგება"],
+                ["to transfer", "გადაცემა/გადაყვანა/გადმორიცხვა; საწვავის შემთხვევაში გადატვირთვა"],
+                ["to unload", "ამოტვირთვა/გადმოტვირთვა"],
+                ["trade", "ვაჭრობა"],
+                ["traffic", "მოძრაობა, გზა, მარშრუტი"],
+                ["transit shed", "საწყობი ტვირთის დროებითი შენახვისათვის"],
+                ["underwater part", "წყალქვეშა ნაწილი"],
+                ["vehicle", "სატრანსპორტო საშუალება"],
+                ["warehouse", "საწყობი"],
+                ["wharf", "ვერფი, ნავმისადგომი"]
+            ],
+            "Ship Noise": [
+                ["noise", "ხმაური"],
+                ["invisible danger", "უხილავი საფრთხე"],
+                ["imagine", "წარმოიდგინეთ"],
+                ["four-hour watch", "ოთხსაათიანი ვახტა"],
+                ["surrounded by", "გარშემორტყმული"],
+                ["constant vibration", "მუდმივი ვიბრაცია"],
+                ["engine", "ძრავა"],
+                ["rumble of generator", "გენერატორის გუგუნი"],
+                ["sound", "ხმა"],
+                ["at the end of", "დასასრულს; ბოლოს"],
+                ["continues to operate", "აგრძელებს მუშაობას"],
+                ["nearby", "ახლომახლო"],
+                ["occasional disturbance", "პერიოდული შეწუხება"],
+                ["working life", "პროფესიული საქმიანობა"],
+                ["excessive noise", "გადაჭარბებული ხმაური"],
+                ["threatens hearing", "საფრთხეს უქმნის სმენას"],
+                ["interrupts rest", "არღვევს დასვენებას"],
+                ["increases stress", "ზრდის სტრესს"],
+                ["makes safety-critical tasks more difficult", "ართულებს უსაფრთხოებისთვის კრიტიკულად მნიშვნელოვან ამოცანებს"],
+                ["generate noise through", "ხმაურის წარმოქმნა ...-ის მეშვეობით"],
+                ["water flow", "წყლის ნაკადი"],
+                ["main engine", "მთავარი ძრავა"],
+                ["auxiliary equipment", "დამხმარე მოწყობილობები"],
+                ["transmit vibrations", "ვიბრაციების გადაცემა"],
+                ["ship's hull", "გემის კორპუსი"],
+                ["propellers cavitation", "გემის ხრახნების კავიტაცია"],
+                ["vapour bubble", "ორთქლის ბუშტი"],
+                ["form and collapse", "წარმოქმნა და ჩაშლა"],
+                ["move around", "მოძრაობა"],
+                ["propeller blades", "ხრახნის ფრთები"],
+                ["cause noise, vibration and damage", "იწვევს ხმაურს, ვიბრაციასა და დაზიანებას"],
+                ["hearing loss", "სმენის დაქვეითება / დაკარგვა"],
+                ["prolonged excessive sound", "ხანგრძლივი ზემოქმედების მქონე გადაჭარბებული ხმაური"],
+                ["damage", "დაზიანება"],
+                ["inner ear", "შიდა ყური"],
+                ["permanent", "მუდმივი"],
+                ["hearing impairment", "მუდმივი სმენის დარღვევა"],
+                ["suffer from", "აწუხებდეს"],
+                ["tinnitus", "ტინიტუსი - ყურებში ხმაური"],
+                ["a sense of persistent ringing or buzzing", "ყურებში მუდმივი ზარის ან ზუზუნის მსგავსი ხმის შეგრძნება"],
+                ["develop gradually", "თანდათანობით განვითარება"],
+                ["without", "გარეშე"],
+                ["obvious warning sign", "აშკარა გამაფრთხილებელი ნიშანი"],
+                ["distinguishing speech or hearing an alarm", "მეტყველების გარჩევა ან განგაშის სიგნალის გაგონება"],
+                ["may face additional risks", "შესაძლოა დამატებითი რისკების წინაშე აღმოჩნდნენ"],
+                ["mooring", "გემის მიბმა"],
+                ["emergency response", "საგანგებო სიტუაციაზე რეაგირება"],
+                ["hearing protection", "სმენის დამცავი საშუალებები"],
+                ["noise measurements", "ხმაურის გაზომვები"],
+                ["occupational safety", "შრომის უსაფრთხოება"],
+                ["entrance", "შესასვლელი"],
+                ["noisy areas", "ხმაურიანი ზონები"],
+                ["dangerous noise", "სახიფათო ხმაური"],
+                ["mandatory", "სავალდებულო"],
+                ["short stay only", "მხოლოდ ხანმოკლე ყოფნა"],
+                ["excessively high-noise level", "ხმაურის უკიდურესად მაღალი დონე"],
+                ["affect sleep", "გავლენას ახდენს ძილზე"],
+                ["cabin", "კაიუტა"],
+                ["to rest", "დასვენება"],
+                ["repeatedly interrupt sleep", "ძილის განმეორებით დარღვევა"],
+                ["feeling tired", "დაღლილობის შეგრძნება"],
+                ["fatigue", "გადაღლილობა"],
+                ["reduce attention", "ყურადღების შემცირება"],
+                ["slow reactions", "რეაქციების შენელება"],
+                ["impair decision-making", "გადაწყვეტილების მიღების უნარის გაუარესება"],
+                ["interpret information", "ინფორმაციის ინტერპრეტაცია"],
+                ["respond to changing conditions", "ცვალებად პირობებზე რეაგირება"],
+                ["consequences", "შედეგები"],
+                ["background noise", "ფონური ხმაური"],
+                ["warning", "გაფრთხილება"],
+                ["solution", "გამოსავალი; გადაწყვეტა"],
+                ["to oblige", "ვალდებულების დაკისრება"],
+                ["shipowners", "გემთმფლობელები"],
+                ["reduce through", "შემცირება ...-ის მეშვეობით"],
+                ["quieter machinery", "ნაკლებად ხმაურიანი მექანიზმები"],
+                ["vibration isolation", "ვიბრაციის იზოლაცია"],
+                ["sound-insulating materials", "ხმის საიზოლაციო მასალები"],
+                ["unnecessary noise", "არასაჭირო ხმაური"],
+                ["wherever practicable", "ყველგან, სადაც ეს შესაძლებელია"],
+                ["be treated as", "განხილული იყოს როგორც; მიჩნეული იყოს"],
+                ["occupational hazard", "პროფესიული საფრთხე"],
+                ["engineering challenge", "საინჟინრო გამოწვევა"],
+                ["preserve", "შენარჩუნება; დაცვა"],
+                ["improve", "გაუმჯობესება"],
+                ["support", "მხარდაჭერა; ხელშეწყობა"],
+                ["unfortunately", "სამწუხაროდ"],
+                ["mammals", "ძუძუმწოვრები"],
+                ["essential for survival", "აუცილებელი გადარჩენისთვის"],
+                ["whales", "ვეშაპები"],
+                ["dolphins", "დელფინები"],
+                ["rely on", "დამოკიდებული იყოს; ეყრდნობოდეს"],
+                ["find shelter", "თავშესაფრის პოვნა"],
+                ["fill", "შევსება"],
+                ["affects", "გავლენას ახდენს"],
+                ["speed reduction", "სიჩქარის შემცირება"],
+                ["route planning", "მარშრუტის დაგეგმვა"],
+                ["to reduce", "შემცირება"],
+                ["underwater radiated noise", "წყალქვეშ გავრცელებული ხმაური"],
+                ["create", "შექმნა; წარმოქმნა"],
+                ["coexist friendly", "მეგობრულად თანაარსებობა"]
+            ],
+            "Flooding & Emergency": [
+                ["aboard", "გემზე"],
+                ["although", "მიუხედავად იმისა, რომ"],
+                ["approximately", "დაახლოებით"],
+                ["at sea", "ზღვაზე"],
+                ["attention", "ყურადღება"],
+                ["crew member", "ეკიპაჟის წევრი"],
+                ["damage", "დაზიანება"],
+                ["duties", "მოვალეობები"],
+                ["emergency", "საგანგებო სიტუაცია"],
+                ["emergency drill", "საგანგებო სიტუაციის წვრთნა"],
+                ["emergency preparedness", "საგანგებო სიტუაციისთვის მზადყოფნა"],
+                ["emergency response actions", "საგანგებო სიტუაციაზე რეაგირების მოქმედებები"],
+                ["escape route", "საევაკუაციო მარშრუტი"],
+                ["fishing vessel", "თევზსაჭერი გემი"],
+                ["flooding", "დატბორვა"],
+                ["hazard", "საფრთხე"],
+                ["human lives", "ადამიანების სიცოცხლე"],
+                ["life-saving equipment", "სამაშველო აღჭურვილობა"],
+                ["mile", "მილი"],
+                ["multinational crew", "მრავალეროვნული ეკიპაჟი"],
+                ["muster station", "შეკრების ადგილი"],
+                ["negligence", "დაუდევრობა / უყურადღებობა"],
+                ["offshore", "სანაპიროდან შორს / ღია ზღვაში"],
+                ["pressure", "ზეწოლა / დაძაბულობა"],
+                ["quickly", "სწრაფად"],
+                ["rapid", "სწრაფი"],
+                ["rapidly", "სწრაფად"],
+                ["rescuer", "მაშველი"],
+                ["routine operation", "ჩვეულებრივი/ყოველდღიური ოპერაცია / საქმიანობა"],
+                ["safety procedures", "უსაფრთხოების პროცედურები"],
+                ["safety rules", "უსაფრთხოების წესები"],
+                ["safety tool", "უსაფრთხოების საშუალება"],
+                ["seafarer", "მეზღვაური"],
+                ["ship-abandonment procedure", "გემის დატოვების პროცედურა"],
+                ["sufficient", "საკმარისი"],
+                ["to abandon", "გემის დატოვება"],
+                ["to assess the situation", "სიტუაციის შეფასება"],
+                ["to capsize", "გადაბრუნება / გადაყირავება"],
+                ["to cause", "გამოწვევა"],
+                ["to detect", "აღმოჩენა / გამოვლენა"],
+                ["to determine", "განსაზღვრა / დადგენა"],
+                ["to develop", "განვითარება"],
+                ["to enable", "შესაძლებლობის მიცემა"],
+                ["to follow emergency procedures", "საგანგებო პროცედურების დაცვა / შესრულება"],
+                ["to guess", "გამოცნობა / ვარაუდი"],
+                ["to impede", "ხელის შეშლა / შეფერხება"],
+                ["to notice", "შემჩნევა"],
+                ["to prevent", "თავიდან აცილება"],
+                ["to protect", "დაცვა"],
+                ["to prove", "დამტკიცება"],
+                ["to request", "მოთხოვნა"],
+                ["to save", "გადარჩენა"],
+                ["to sink", "ჩაძირვა"],
+                ["to survive", "გადარჩენა"],
+                ["until", "სანამ"],
+                ["vessel", "გემი"],
+                ["watertight doors", "წყალგაუმტარი კარები"],
+                ["watertight integrity", "წყალგაუმტარი მთლიანობა / წყალგაუმტარობის მთლიანობა"]
+            ]
+        };
+
+        // Flatten all 367 terms with unique IDs and topic metadata
+        const allTerms = [];
+        let globalIdx = 1;
+        Object.entries(rawTopics).forEach(([topicName, list]) => {
+            list.forEach(([en, ka], idxInTopic) => {
+                allTerms.push({
+                    id: globalIdx++,
+                    topicNum: idxInTopic + 1,
+                    topic: topicName,
+                    en: en.trim(),
+                    ka: ka.trim()
+                });
+            });
+        });
+
+        // =========================================================================
+        // 2. QUIZ ENGINE (15 EN->KA + 15 KA->EN = 30 QUESTIONS, 0.5 PTS EACH)
+        // =========================================================================
+        const POINTS_PER_QUESTION = 0.5;
+        const georgianLetters = ["ა", "ბ", "გ", "დ"];
+
+        let currentTopic = "ALL";
+        let activeQuestions = [];
+        let seenTermKeys = new Set();
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getFilteredPool() {
+            if (currentTopic === "ALL") return allTerms;
+            return allTerms.filter(t => t.topic === currentTopic);
+        }
+
+        function selectTopic(topic) {
+            currentTopic = topic;
+            seenTermKeys.clear();
+
+            // Update pill button visual states
+            document.querySelectorAll(".topic-pill").forEach(btn => {
+                const isSelected = btn.getAttribute("data-topic") === topic;
+                if (isSelected) {
+                    btn.className = "topic-pill px-3 py-1.5 rounded-lg text-xs font-bold border transition-all bg-sky-500/25 border-sky-400 text-sky-200 shadow-sm";
+                } else {
+                    btn.className = "topic-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all bg-slate-800/80 border-slate-700 text-slate-300";
+                }
+            });
+
+            startNewQuiz();
+        }
+
+        /**
+         * Generates 3 realistic distractors from the same topic first (fallback to allTerms)
+         * avoiding duplicate English or Georgian text collisions.
+         */
+        function buildDistractors(targetTerm, direction) {
+            const sameTopic = allTerms.filter(t => t.topic === targetTerm.topic && t.id !== targetTerm.id);
+            const otherTopics = allTerms.filter(t => t.topic !== targetTerm.topic);
+
+            const targetText = direction === "EN_TO_KA" ? targetTerm.ka.toLowerCase() : targetTerm.en.toLowerCase();
+            const targetOpposite = direction === "EN_TO_KA" ? targetTerm.en.toLowerCase() : targetTerm.ka.toLowerCase();
+
+            const usedTexts = new Set([targetText]);
+            const usedOpposites = new Set([targetOpposite]);
+            const distractors = [];
+
+            const candidates = [...shuffleArray(sameTopic), ...shuffleArray(otherTopics)];
+
+            for (const cand of candidates) {
+                if (distractors.length >= 3) break;
+                const candAnswer = direction === "EN_TO_KA" ? cand.ka : cand.en;
+                const candPrompt = direction === "EN_TO_KA" ? cand.en : cand.ka;
+
+                const normAnswer = candAnswer.toLowerCase();
+                const normPrompt = candPrompt.toLowerCase();
+
+                if (!usedTexts.has(normAnswer) && !usedOpposites.has(normPrompt)) {
+                    usedTexts.add(normAnswer);
+                    usedOpposites.add(normPrompt);
+                    distractors.push(candAnswer);
+                }
+            }
+
+            return distractors;
+        }
+
+        function createQuestionFromTerm(term, direction) {
+            const promptText = direction === "EN_TO_KA" ? term.en : term.ka;
+            const correctText = direction === "EN_TO_KA" ? term.ka : term.en;
+            const distractors = buildDistractors(term, direction);
+
+            return {
+                uid: `q-${term.id}-${direction}-${Math.random().toString(36).slice(2, 7)}`,
+                termId: term.id,
+                topicNum: term.topicNum,
+                topic: term.topic,
+                direction: direction,
+                prompt: promptText,
+                correct: correctText,
+                shuffledOptions: shuffleArray([correctText, ...distractors]),
+                selectedOption: null,
+                isCorrect: null
+            };
+        }
+
+        function startNewQuiz() {
+            document.getElementById("retry-mode-banner").classList.add("hidden");
+            const pool = getFilteredPool();
+            document.getElementById("active-pool-size").textContent = pool.length;
+
+            // Prioritize unseen terms across resets until full pool is exhausted
+            let fresh = pool.filter(t => !seenTermKeys.has(t.id));
+            if (fresh.length < 30) {
+                seenTermKeys.clear();
+                fresh = [...pool];
+            }
+
+            const picked30 = shuffleArray(fresh).slice(0, 30);
+            picked30.forEach(t => seenTermKeys.add(t.id));
+
+            // #1–#15: English -> Georgian (EN_TO_KA)
+            const first15 = picked30.slice(0, 15).map(term => createQuestionFromTerm(term, "EN_TO_KA"));
+            // #16–#30: Georgian -> English (KA_TO_EN)
+            const second15 = picked30.slice(15, 30).map(term => createQuestionFromTerm(term, "KA_TO_EN"));
+
+            activeQuestions = [...first15, ...second15];
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function retryWrongAnswers() {
+            const wrongItems = activeQuestions.filter(q => q.isCorrect === false);
+            if (wrongItems.length === 0) return;
+
+            document.getElementById("retry-mode-banner").classList.remove("hidden");
+            activeQuestions = shuffleArray(wrongItems).map(item => ({
+                ...item,
+                uid: `retry-${item.termId}-${item.direction}-${Math.random().toString(36).slice(2, 7)}`,
+                shuffledOptions: shuffleArray(item.shuffledOptions),
+                selectedOption: null,
+                isCorrect: null
+            }));
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById("quiz-container");
+            container.innerHTML = "";
+
+            const isStandard30 = document.getElementById("retry-mode-banner").classList.contains("hidden") && activeQuestions.length === 30;
+
+            activeQuestions.forEach((q, idx) => {
+                // Add clean section divider headers for #1 (EN -> KA) and #16 (KA -> EN)
+                if (isStandard30 && idx === 0) {
+                    const sec1 = document.createElement("div");
+                    sec1.className = "flex items-center gap-3 pt-1 pb-1";
+                    sec1.innerHTML = `
+                        <span class="px-3 py-1 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-bold">
+                            ნაწილი I (#1–#15): ინგლისურიდან ქართულზე (EN → KA)
+                        </span>
+                        <div class="h-px bg-slate-800 flex-1"></div>
+                    `;
+                    container.appendChild(sec1);
+                } else if (isStandard30 && idx === 15) {
+                    const sec2 = document.createElement("div");
+                    sec2.className = "flex items-center gap-3 pt-4 pb-1";
+                    sec2.innerHTML = `
+                        <span class="px-3 py-1 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs sm:text-sm font-bold">
+                            ნაწილი II (#16–#30): ქართულიდან ინგლისურზე (KA → EN)
+                        </span>
+                        <div class="h-px bg-slate-800 flex-1"></div>
+                    `;
+                    container.appendChild(sec2);
+                }
+
+                const isAnswered = q.selectedOption !== null;
+                const card = document.createElement("div");
+                card.id = `card-${q.uid}`;
+
+                let borderClass = "border-slate-800";
+                if (q.isCorrect === true) borderClass = "border-[#16a34a]";
+                if (q.isCorrect === false) borderClass = "border-[#dc2626]";
+
+                card.className = `rounded-2xl bg-slate-900/95 border ${borderClass} p-4 sm:p-6 shadow-xl animate-fade-in`;
+
+                const dirLabel = q.direction === "EN_TO_KA" ? "EN → KA" : "KA → EN";
+                const dirBadgeColor = q.direction === "EN_TO_KA"
+                    ? "bg-sky-500/15 border-sky-400/30 text-sky-300"
+                    : "bg-indigo-500/15 border-indigo-400/30 text-indigo-300";
+
+                const instructionText = q.direction === "EN_TO_KA"
+                    ? "აირჩიეთ სწორი ქართული თარგმანი:"
+                    : "აირჩიეთ სწორი ინგლისური ტერმინი:";
+
+                let statusBadge = `<span class="text-xs font-semibold text-slate-400">0.5 ქულა</span>`;
+                if (q.isCorrect === true) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded-md bg-[#16a34a]/20 border border-[#16a34a]/40 text-emerald-400 text-xs font-bold">+0.5 ქულა ✓</span>`;
+                } else if (q.isCorrect === false) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded-md bg-[#dc2626]/20 border border-[#dc2626]/40 text-rose-400 text-xs font-bold">0 ქულა ✕</span>`;
+                }
+
+                const optionsHTML = q.shuffledOptions
+                    .map((optText, optIdx) => {
+                        const letter = georgianLetters[optIdx];
+                        const isThisCorrect = optText === q.correct;
+                        const isThisChosen = optText === q.selectedOption;
+
+                        let btnClasses = "bg-slate-800/80 border-slate-700 text-slate-100";
+                        let badgeClasses = "bg-slate-700 border-slate-600 text-slate-300";
+                        let iconChar = "";
+
+                        if (isAnswered) {
+                            if (isThisCorrect) {
+                                btnClasses = "bg-[#16a34a] border-[#16a34a] text-white font-semibold shadow-md";
+                                badgeClasses = "bg-white border-white text-[#16a34a]";
+                                iconChar = "✓";
+                            } else if (isThisChosen && !isThisCorrect) {
+                                btnClasses = "bg-[#dc2626] border-[#dc2626] text-white font-semibold";
+                                badgeClasses = "bg-white border-white text-[#dc2626]";
+                                iconChar = "✕";
+                            } else {
+                                btnClasses = "bg-slate-800/35 border-slate-800 text-slate-400 opacity-50";
+                                badgeClasses = "bg-slate-800 border-slate-700 text-slate-500";
+                            }
+                        }
+
+                        return `
+                            <button
+                                type="button"
+                                ${isAnswered ? "disabled" : ""}
+                                onclick="handleSelect('${q.uid}', ${optIdx})"
+                                class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border ${btnClasses} flex items-center gap-3.5"
+                            >
+                                <span class="shrink-0 w-7 h-7 rounded-lg border ${badgeClasses} flex items-center justify-center text-xs sm:text-sm font-bold">
+                                    ${letter}
+                                </span>
+                                <span class="text-sm sm:text-base leading-snug flex-1 break-words">${optText}</span>
+                                <span class="shrink-0 w-6 h-6 flex items-center justify-center font-bold text-base">${iconChar}</span>
+                            </button>
+                        `;
+                    })
+                    .join("");
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg border ${dirBadgeColor} text-xs font-bold">
+                                #${idx + 1} • ${dirLabel}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700/80 text-slate-300 text-[11px] font-medium">
+                                ${q.topic} (#${q.topicNum})
+                            </span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+
+                    <p class="text-xs text-slate-400 mb-1.5">${instructionText}</p>
+                    <h3 class="text-lg sm:text-xl font-bold text-white leading-snug break-words">
+                        ${q.prompt}
+                    </h3>
+
+                    <div class="mt-4 space-y-2.5">
+                        ${optionsHTML}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            updateStats();
+        }
+
+        function handleSelect(uid, optIdx) {
+            const q = activeQuestions.find(item => item.uid === uid);
+            if (!q || q.selectedOption !== null) return;
+
+            const chosenText = q.shuffledOptions[optIdx];
+            q.selectedOption = chosenText;
+            q.isCorrect = chosenText === q.correct;
+
+            renderQuiz();
+
+            const allAnswered = activeQuestions.every(item => item.selectedOption !== null);
+            if (allAnswered) {
+                showSummary();
+            }
+        }
+
+        function updateStats() {
+            const total = activeQuestions.length;
+            const correct = activeQuestions.filter(q => q.isCorrect === true).length;
+            const wrong = activeQuestions.filter(q => q.isCorrect === false).length;
+            const answered = correct + wrong;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            const earnedPoints = (correct * POINTS_PER_QUESTION).toFixed(1);
+            const maxPoints = (total * POINTS_PER_QUESTION).toFixed(1);
+
+            document.getElementById("score-points").textContent = earnedPoints;
+            document.getElementById("max-points").textContent = maxPoints;
+            document.getElementById("correct-count").textContent = correct;
+            document.getElementById("wrong-count").textContent = wrong;
+            document.getElementById("progress-label").textContent = `ნაპასუხებია: ${answered} / ${total} (${pct}%)`;
+            document.getElementById("progress-bar").style.width = `${pct}%`;
+
+            const retryBtn = document.getElementById("retry-wrong-btn");
+            const wrongBtnCount = document.getElementById("wrong-btn-count");
+            if (wrong > 0) {
+                retryBtn.classList.remove("hidden");
+                wrongBtnCount.textContent = wrong;
+            } else {
+                retryBtn.classList.add("hidden");
+            }
+
+            if (answered < total) {
+                document.getElementById("summary-card").classList.add("hidden");
+            }
+        }
+
+        function showSummary() {
+            const total = activeQuestions.length;
+            const correct = activeQuestions.filter(q => q.isCorrect === true).length;
+            const wrong = activeQuestions.filter(q => q.isCorrect === false).length;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            const earnedPoints = (correct * POINTS_PER_QUESTION).toFixed(1);
+            const maxPoints = (total * POINTS_PER_QUESTION).toFixed(1);
+
+            document.getElementById("final-points").textContent = earnedPoints;
+            document.getElementById("final-max-points").textContent = maxPoints;
+            document.getElementById("final-correct").textContent = correct;
+            document.getElementById("final-total").textContent = total;
+            document.getElementById("final-percent").textContent = `${pct}%`;
+
+            const summaryRetryBtn = document.getElementById("summary-retry-btn");
+            if (wrong > 0) {
+                summaryRetryBtn.classList.remove("hidden");
+            } else {
+                summaryRetryBtn.classList.add("hidden");
+            }
+
+            const summaryCard = document.getElementById("summary-card");
+            summaryCard.classList.remove("hidden");
+            setTimeout(() => {
+                summaryCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 250);
+        }
+
+        window.addEventListener("DOMContentLoaded", startNewQuiz);
+    </script>
+</body>
+</html>
